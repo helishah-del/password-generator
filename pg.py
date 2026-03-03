@@ -1,11 +1,18 @@
 import random
 import sys
 
+#length of password needed
 mpassl= 8
 passl= int(input("Enter the length of the password: "))
 if passl<mpassl:
-    print("Minimum password length is 8. Restart process")
+    print("Minimum password length is 8. Weak password. Restart process")
     sys.exit()
+
+#strength checker
+if passl<12:
+    print("Strength of password: Moderate")
+else:
+    print("Strength of password: Strong")
 
 #collections of characters
 lalp= "abcdefghijklmnopqrstuvwxyz"
@@ -27,6 +34,6 @@ for i in range(4, passl):
 random.shuffle(password)
 
 #displaying the password
-print("The password generated is: ")
+print("The password generated is: ", end="")
 for i in password:
     print(i, end="")
