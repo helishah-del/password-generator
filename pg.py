@@ -16,10 +16,15 @@ coll= [lalp, ualp, num, ss]
 
 #generating the password
 password=[]
-for i in range(passl):
+password.append(random.choice(lalp))
+password.append(random.choice(ualp))
+password.append(random.choice(num))
+password.append(random.choice(ss))
+for i in range(4, passl):
     random_coll= random.choice(coll)
     random_char= random.choice(random_coll)
     password.append(random_char)
+random.shuffle(password)
 
 #displaying the password
 print("The password generated is: ")
