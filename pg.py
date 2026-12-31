@@ -1,39 +1,42 @@
-import random
-import sys
+import secrets
 
-#length of password needed
-mpassl= 8
-passl= int(input("Enter the length of the password: "))
-if passl<mpassl:
-    print("Minimum password length is 8. Weak password. Restart process")
-    sys.exit()
+def password_generator(passl):
+    #length of password needed
+    mpassl= 8
+    if passl<mpassl:
+        raise Exception("Minimum password length is 8. Weak password. Restart process")
 
-#strength checker
-if passl<12:
-    print("Strength of password: Moderate")
-else:
-    print("Strength of password: Strong")
+    #strength checker
+    if passl<12:
+        strength= "Moderate"
+    else: 
+        strength= "Strong"
 
-#collections of characters
-lalp= "abcdefghijklmnopqrstuvwxyz"
-ualp= "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-num= "1234567890"
-ss= "!@#$%&"
-coll= [lalp, ualp, num, ss]
+    #collections of characters
+    lalp= "abcdefghijklmnopqrstuvwxyz"
+    ualp= "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    num= "1234567890"
+    ss= "!@#$%&"
+    coll= [lalp, ualp, num, ss]
 
-#generating the password
-password=[]
-password.append(random.choice(lalp))
-password.append(random.choice(ualp))
-password.append(random.choice(num))
-password.append(random.choice(ss))
-for i in range(4, passl):
-    random_coll= random.choice(coll)
-    random_char= random.choice(random_coll)
-    password.append(random_char)
-random.shuffle(password)
+    #generating the password
+    password=[]
+        #making sure atleast 1 char of each collection is present in password
+    password.append(secrets.choice(lalp))
+    password.append(secrets.choice(ualp))
+    password.append(secrets.choice(num))
+    password.append(secrets.choice(ss))
+        #filling the rest of the characters
+    for i in range(4, passl):
+        random_coll= secrets.choice(coll)
+        random_char= secrets.choice(random_coll)
+        password.append(random_char)
+        #Shuffling the password, fisher-yates algorithm
+    for i in range(len(password)-1,0,-1):
+        j=secrets.randbelow(i+1)
+        password[i], password[j]= password[j], password[i]
 
-#displaying the password
-print("The password generated is: ", end="")
-for i in password:
-    print(i, end="")
+
+    #returning the password
+    final_pass= "".join(str(n) for n in password)
+    return(final_pass, strength)
