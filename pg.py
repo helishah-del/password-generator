@@ -4,7 +4,7 @@ def password_generator(passl):
     #length of password needed
     mpassl= 8
     if passl<mpassl:
-        raise Exception("Minimum password length is 8. Weak password. Restart process")
+        raise ValueError("Minimum password length is 8. Weak password.")
 
     #strength checker
     if passl<12:
@@ -40,3 +40,12 @@ def password_generator(passl):
     #returning the password
     final_pass= "".join(str(n) for n in password)
     return(final_pass, strength)
+
+if __name__ == "__main__":
+    try:
+        passwdlen = int(input("Enter the password length: "))
+        passwd, strength = password_generator(passwdlen)
+        print(f"Password = {passwd}")
+        print(f"Strength = {strength}")
+    except ValueError as e:
+        print(e)
